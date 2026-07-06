@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ProductManagementAPI</name>
+    </assembly>
+    <members>
+        <member name="T:ProductManagementAPI.Controllers.ProductsController">
+            <summary>Manages product catalogue CRUD and search operations.</summary>
+        </member>
+        <member name="M:ProductManagementAPI.Controllers.ProductsController.GetAll">
+            <summary>Retrieves all products.</summary>
+            <returns>A list of all products.</returns>
+            <response code="200">Returns the full product list.</response>
+        </member>
+        <member name="M:ProductManagementAPI.Controllers.ProductsController.GetById(System.Int32)">
+            <summary>Retrieves a single product by its ID.</summary>
+            <param name="id">The product ID.</param>
+            <returns>The matching product.</returns>
+            <response code="200">Product found.</response>
+            <response code="404">Product not found.</response>
+        </member>
+        <member name="M:ProductManagementAPI.Controllers.ProductsController.Search(System.String)">
+            <summary>Searches products by category (case-insensitive).</summary>
+            <param name="category">Category name to filter by.</param>
+            <returns>Products matching the specified category.</returns>
+            <response code="200">Returns the matching products (may be empty).</response>
+            <response code="400">Category query parameter is missing.</response>
+        </member>
+        <member name="M:ProductManagementAPI.Controllers.ProductsController.Create(ProductManagementAPI.Models.Product)">
+            <summary>Creates a new product.</summary>
+            <param name="product">Product data.</param>
+            <returns>The newly created product.</returns>
+            <response code="201">Product created successfully.</response>
+            <response code="400">Validation error in the request body.</response>
+        </member>
+        <member name="M:ProductManagementAPI.Controllers.ProductsController.Update(System.Int32,ProductManagementAPI.Models.Product)">
+            <summary>Updates an existing product.</summary>
+            <param name="id">ID of the product to update.</param>
+            <param name="product">Updated product data.</param>
+            <returns>The updated product.</returns>
+            <response code="200">Product updated successfully.</response>
+            <response code="400">Validation error in the request body.</response>
+            <response code="404">Product not found.</response>
+        </member>
+        <member name="M:ProductManagementAPI.Controllers.ProductsController.Delete(System.Int32)">
+            <summary>Deletes a product by its ID.</summary>
+            <param name="id">ID of the product to delete.</param>
+            <response code="204">Product deleted successfully.</response>
+            <response code="404">Product not found.</response>
+        </member>
+        <member name="T:ProductManagementAPI.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:ProductManagementAPI.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ProductManagementAPI.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ProductManagementAPI.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:ProductManagementAPI.Models.Product">
+            <summary>Represents a product in the e-commerce catalogue.</summary>
+        </member>
+        <member name="P:ProductManagementAPI.Models.Product.Id">
+            <summary>Unique identifier for the product.</summary>
+        </member>
+        <member name="P:ProductManagementAPI.Models.Product.Name">
+            <summary>Display name of the product.</summary>
+        </member>
+        <member name="P:ProductManagementAPI.Models.Product.Category">
+            <summary>Category the product belongs to (e.g. Electronics, Clothing).</summary>
+        </member>
+        <member name="P:ProductManagementAPI.Models.Product.Price">
+            <summary>Selling price. Must be greater than 0.</summary>
+        </member>
+        <member name="P:ProductManagementAPI.Models.Product.Stock">
+            <summary>Available units in stock. Must be 0 or more.</summary>
+        </member>
+        <member name="P:ProductManagementAPI.Models.Product.CreatedDate">
+            <summary>UTC timestamp when the product was first created.</summary>
+        </member>
+        <member name="P:ProductManagementAPI.Models.Product.UpdatedDate">
+            <summary>UTC timestamp of the most recent update.</summary>
+        </member>
+        <member name="T:ProductManagementAPI.Services.IProductService">
+            <summary>
+            Defines the contract for all product business-logic operations.
+            </summary>
+        </member>
+        <member name="M:ProductManagementAPI.Services.IProductService.GetAllProductsAsync">
+            <summary>Returns all products.</summary>
+        </member>
+        <member name="M:ProductManagementAPI.Services.IProductService.GetProductByIdAsync(System.Int32)">
+            <summary>Returns a single product by its ID, or <c>null</c> if not found.</summary>
+        </member>
+        <member name="M:ProductManagementAPI.Services.IProductService.CreateProductAsync(ProductManagementAPI.Models.Product)">
+            <summary>Creates and persists a new product.</summary>
+        </member>
+        <member name="M:ProductManagementAPI.Services.IProductService.UpdateProductAsync(System.Int32,ProductManagementAPI.Models.Product)">
+            <summary>
+            Updates an existing product. Returns the updated entity, or <c>null</c> if not found.
+            </summary>
+        </member>
+        <member name="M:ProductManagementAPI.Services.IProductService.DeleteProductAsync(System.Int32)">
+            <summary>Deletes a product. Returns <c>true</c> on success, <c>false</c> if not found.</summary>
+        </member>
+        <member name="M:ProductManagementAPI.Services.IProductService.SearchByCategoryAsync(System.String)">
+            <summary>Returns all products whose category matches the given value (case-insensitive).</summary>
+        </member>
+    </members>
+</doc>
